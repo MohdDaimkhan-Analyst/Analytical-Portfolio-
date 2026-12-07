@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mohd Daim Khan — Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --surface2:#eaf0ee; --ink:#132033; --muted:#526173; --line:#d7dfdc;
+    --navy:#14243e; --teal:#0f6b6b; --teal-soft:#dff0ee; --amber:#e9a23b; --amber-soft:#fdf0d7;
+    --chart-rest:#c3cfcc;
+    --shadow:0 10px 30px rgba(20,36,62,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1622; --surface:#162233; --surface2:#1b2c42; --ink:#eef3f6; --muted:#a9b8c4; --line:#2a3d55;
+      --navy:#eef3f6; --teal:#4fc2bb; --teal-soft:#173b3a; --amber:#f0b45a; --amber-soft:#3a2f18;
+      --chart-rest:#3d556e; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;font-size:16px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;margin:0;color:var(--navy)}
+  a{color:var(--teal)}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;color:var(--navy);text-decoration:none}
+  .brand span{color:var(--teal)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a:hover{background:var(--surface2)}
+
+  /* Hero */
+  .hero{padding:52px 0 36px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .avail{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;margin-bottom:18px}
+  .avail i{width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--teal)}
+  .hero-sub{font-size:1.13rem;color:var(--muted);margin:18px 0 8px;max-width:34rem}
+  .hero-sub strong{color:var(--ink)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.98rem;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#08131a}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 14px}
+  .stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;color:var(--navy);line-height:1.1}
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  /* Dashboard mock */
+  .dash{background:var(--navy);border-radius:16px;padding:20px;color:#eef3f6;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){.dash{background:#0a111d;border:1px solid var(--line)}}
+  .dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .dash-head .mono{color:#9fc6c2}
+  .dash-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.02rem}
+  .dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px}
+  .kpi b{display:block;font-size:1.25rem;line-height:1.15}
+  .kpi span{font-size:.78rem;color:#b9c8d4}
+  .dash-chart{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px}
+  .dash-chart p{margin:0 0 8px;font-size:.82rem;color:#b9c8d4}
+  .dash-note{font-size:.8rem;color:#9fb2c1;margin-top:12px}
+  .dash-note strong{color:#fff}
+
+  section{padding:44px 0}
+  .sec-head{margin-bottom:24px;max-width:44rem}
+  .sec-head .mono{color:var(--teal);display:block;margin-bottom:8px}
+  h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin:10px 0 0}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .skill-card h3{font-size:1.08rem;margin-bottom:6px}
+  .skill-card p{color:var(--muted);font-size:.94rem;margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--surface2);border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:600}
+  .bar-row{margin-top:12px}
+  .bar-row label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:5px}
+  .bar-row label span{color:var(--muted);font-weight:500}
+  .bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;width:0;transition:width 1s ease}
+
+  /* Featured */
+  .featured{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+  .featured-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+  .featured h3{font-size:1.55rem;margin-bottom:10px}
+  .featured p{color:var(--muted);margin:0 0 14px}
+  .featured p strong{color:var(--ink)}
+  .steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+  .steps li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:none;padding-top:2px}
+  .step-n{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--amber-soft);color:#9a6a14;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+  @media (prefers-color-scheme: dark){.step-n{color:var(--amber)}}
+  .steps b{display:block;font-size:.97rem}
+  .steps span{font-size:.9rem;color:var(--muted)}
+  .finding{background:var(--teal-soft);border-radius:12px;padding:18px}
+  .finding h4{margin:0 0 8px;font-family:"Bricolage Grotesque",sans-serif;color:var(--navy)}
+  .finding p{font-size:.93rem;margin:0 0 10px;color:var(--ink)}
+  .finding p:last-child{margin-bottom:0}
+
+  /* Projects */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filter-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit}
+  .filter-btn[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){.filter-btn[aria-pressed="true"]{background:var(--teal);color:#08131a;border-color:var(--teal)}}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+  .proj.hide{display:none}
+  .proj-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .proj h3{font-size:1.18rem}
+  .proj-cat{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:#9a6a14;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.proj-cat{color:var(--amber)}}
+  .proj .context{color:var(--muted);font-size:.86rem;margin:4px 0 10px}
+  .proj>p{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+  .proj .headline{background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:.92rem;margin-bottom:14px}
+  .proj .headline b{color:var(--teal)}
+  .detail{display:none;border-top:1px solid var(--line);padding-top:14px;margin-top:2px}
+  .detail.open{display:block}
+  .detail h4{margin:0 0 6px;font-size:.9rem;font-family:"Bricolage Grotesque",sans-serif}
+  .detail ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:.92rem}
+  .detail ul li{margin-bottom:5px}
+  .toggle{margin-top:auto;align-self:flex-start;background:none;border:none;color:var(--teal);font-weight:700;font-size:.93rem;cursor:pointer;padding:10px 4px;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .proj .tags{margin-top:4px}
+
+  /* Process */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .proc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .proc .num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:.85rem;font-weight:500}
+  .proc h3{font-size:1.05rem;margin:8px 0 6px}
+  .proc p{color:var(--muted);font-size:.9rem;margin:0}
+
+  /* Timeline */
+  .timeline{border-left:3px solid var(--line);margin-left:6px;padding-left:26px;display:grid;gap:28px}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+  .tl h3{font-size:1.12rem}
+  .tl .when{color:var(--teal);font-weight:700;font-size:.88rem}
+  .tl p{color:var(--muted);margin:6px 0 0;max-width:42rem}
+
+  /* Contact */
+  .contact{background:var(--navy);border-radius:18px;padding:34px;color:#eef3f6;text-align:left}
+  @media (prefers-color-scheme: dark){.contact{background:#0a111d;border:1px solid var(--line)}}
+  .contact h2{color:#fff}
+  .contact p{color:#b9c8d4;max-width:36rem}
+  .contact .cta-row .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+  .contact-direct{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.95rem}
+  .contact-direct .cd-item{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .contact-direct .cd-label{color:#9fc6c2;font-weight:700}
+  .contact-direct .cd-value{color:#fff;user-select:all;-webkit-user-select:all;word-break:break-all}
+  .copy-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit;min-height:44px}
+  .copy-btn:hover{background:rgba(255,255,255,.22)}
+  .copy-btn.light{background:var(--surface);color:var(--teal);border-color:var(--line)}
+  .copy-btn.light:hover{border-color:var(--teal)}
+  footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+
+  /* Contact feedback panel — appears when an email / phone button is tapped,
+     so the tap always does something visible even when the device blocks
+     mailto: / tel: links inside an embedded page */
+  .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:50;width:min(560px,calc(100vw - 32px));background:var(--navy);color:#eef3f6;border-radius:14px;padding:18px 20px;box-shadow:0 18px 44px rgba(0,0,0,.32);transition:transform .3s ease}
+  @media (prefers-color-scheme: dark){.toast{background:#1b2c42;border:1px solid var(--line)}}
+  .toast.show{transform:translate(-50%,0)}
+  .toast h3{color:#fff;font-size:1.02rem;margin:0 28px 4px 0}
+  .toast p{margin:0 0 12px;font-size:.9rem;color:#b9c8d4}
+  .toast .t-value{display:block;font-weight:700;color:#fff;user-select:all;-webkit-user-select:all;word-break:break-all;margin-bottom:12px}
+  .toast-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .toast-actions .btn{min-height:44px;padding:10px 16px;font-size:.9rem}
+  .toast-actions .btn-web{background:#fff;color:#14243e}
+  .toast-close{position:absolute;top:8px;right:8px;background:none;border:none;color:#b9c8d4;font-size:1.35rem;line-height:1;cursor:pointer;padding:10px;font-family:inherit}
+  .toast-close:hover{color:#fff}
+  @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+  @media (max-width:860px){
+    .hero-grid,.featured-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .skills,.projects{grid-template-columns:1fr}
+    .process{grid-template-columns:repeat(2,1fr)}
+    .hero{padding-top:34px}
+    section{padding:34px 0}
+  }
+  @media (max-width:480px){.process{grid-template-columns:1fr}.featured,.contact{padding:22px}}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="brand" href="#top">Daim Khan<span>.</span></a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a><a href="#dissertation">Dissertation</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="avail"><i></i> Available full time, immediately · Edinburgh</span>
+        <h1>I turn messy data into <em>decisions people can act on.</em></h1>
+        <p class="hero-sub">I'm <strong>Mohd Daim Khan</strong>, a Data Analyst and Business Analyst with an MSc in Analytics &amp; Consultancy from Heriot-Watt University. I clean messy datasets, build dashboards people actually use, and test what is really driving sales and profit — then I explain it in plain English.</p>
+        <p class="hero-sub" style="font-size:1rem">That last part is the bit I enjoy most: not just finding the answer in the numbers, but making the numbers talk so a team knows what to do next.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">See my projects ↓</a>
+          <a class="btn btn-ghost" href="mailto:daimkhanmohammad@gmail.com" data-contact="email">daimkhanmohammad@gmail.com</a>
+          <button type="button" class="copy-btn light" data-copy="daimkhanmohammad@gmail.com" data-copy-label="Email address">Copy email</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>MSc 2026</b><span>Analytics &amp; Consultancy, Heriot-Watt</span></div>
+          <div class="stat"><b>6</b><span>Projects across retail, travel, robotics &amp; research</span></div>
+          <div class="stat"><b>LSBS 2024</b><span>National survey data behind my dissertation</span></div>
+          <div class="stat"><b>4 tools</b><span>Python · SQL · Power BI · Excel</span></div>
+        </div>
+      </div>
+
+      <aside class="dash" aria-label="Example of the kind of dashboard summary from the Vista Hypermarket project">
+        <div class="dash-head"><span class="dash-title">Vista Hypermarket — at a glance</span><span class="mono">Retail</span></div>
+        <div class="dash-kpis">
+          <div class="kpi"><b>13.4bn AED</b><span>Total sales analysed</span></div>
+          <div class="kpi"><b>7 depts</b><span>Drove 77% of all sales</span></div>
+        </div>
+        <div class="dash-chart">
+          <p>Share of total sales — ABC / Pareto analysis</p>
+          <svg viewBox="0 0 320 120" width="100%" role="img" aria-label="Bar chart: top 7 departments account for 77 percent of sales, all other departments account for 23 percent">
+            <rect x="0" y="14" width="246" height="26" rx="5" fill="#4fc2bb"/>
+            <text x="0" y="60" fill="#dbe7ee" font-size="11">Top 7 depts — 77%</text>
+            <rect x="0" y="72" width="74" height="26" rx="5" fill="#e9a23b"/>
+            <text x="82" y="89" fill="#dbe7ee" font-size="11">All others — 23%</text>
+          </svg>
+        </div>
+        <p class="dash-note"><strong>What it changed:</strong> instead of trying to fix every department at once, the recommendations focused range, space and promotion where the sales actually were.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills"><div class="wrap">
+    <div class="sec-head"><span class="mono">Technical skills</span><h2>What I work with</h2><p>Tools are only useful if the finding lands. These are the ones I use day to day, and what I actually do with each.</p></div>
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Python &amp; SQL — the analysis</h3>
+        <p>Cleaning, joining and exploring data, then testing what is driving the result rather than guessing.</p>
+        <div class="bar-row"><label>Python (Pandas) <span>Data cleaning &amp; exploration</span></label><div class="bar"><i data-w="88"></i></div></div>
+        <div class="bar-row"><label>SQL <span>Querying &amp; preparation</span></label><div class="bar"><i data-w="80"></i></div></div>
+        <div class="bar-row"><label>Regression analysis <span>Testing drivers of profit</span></label><div class="bar"><i data-w="78"></i></div></div>
+        <div class="tags" style="margin-top:14px"><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Data cleaning</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Power BI &amp; Excel — the reporting</h3>
+        <p>Dashboards and reports built for the person reading them, not for the person who made them.</p>
+        <div class="bar-row"><label>Power BI <span>Dashboards &amp; KPI reporting</span></label><div class="bar"><i data-w="85"></i></div></div>
+        <div class="bar-row"><label>Excel <span>Analysis &amp; reporting</span></label><div class="bar"><i data-w="86"></i></div></div>
+        <div class="bar-row"><label>Presenting findings <span>Clear, non-technical writing</span></label><div class="bar"><i data-w="90"></i></div></div>
+        <div class="tags" style="margin-top:14px"><span class="tag">Power BI dashboards</span><span class="tag">KPI reporting</span><span class="tag">Stakeholder presentations</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Methods I reach for</h3>
+        <p>The frameworks behind the projects on this page.</p>
+        <div class="tags"><span class="tag">ABC analysis</span><span class="tag">Pareto analysis</span><span class="tag">Trend analysis</span><span class="tag">Profitability analysis</span><span class="tag">Mixed methods research</span><span class="tag">Descriptive statistics</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>How I think about a problem</h3>
+        <p>I started out explaining data in videos before I studied it formally, and that stuck. If I cannot explain a finding simply, I do not understand it well enough yet — so every project here ends in a short, clear story, not just a chart.</p>
+        <div class="tags"><span class="tag">Plain-English findings</span><span class="tag">Honest about limits</span><span class="tag">Recommendations, not just results</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- DISSERTATION -->
+  <section id="dissertation"><div class="wrap">
+    <div class="sec-head"><span class="mono">Featured work · MSc dissertation</span><h2>Does AI actually help small businesses decide better?</h2></div>
+    <div class="featured"><div class="featured-grid">
+      <div>
+        <h3>The Impact of Artificial Intelligence on Business Decision-Making in UK SMEs</h3>
+        <p>Everyone says AI helps businesses make better decisions. I wanted to check whether that holds up in real data, for the small and medium sized businesses that make up most of the UK economy.</p>
+        <p>I used the <strong>Longitudinal Small Business Survey (LSBS) 2024</strong>, a large national survey of UK SMEs, to look at how businesses are adopting AI and whether that adoption is linked to better decision making.</p>
+        <ol class="steps">
+          <li><span class="step-n">1</span><div><b>Cleaned and prepared the survey data</b><span>Real survey data is messy — inconsistent answers, missing values, categories that need care before any analysis means anything.</span></div></li>
+          <li><span class="step-n">2</span><div><b>Ran descriptive analysis</b><span>Mapped who is adopting AI, in what kinds of businesses, and how decision making differs across them.</span></div></li>
+          <li><span class="step-n">3</span><div><b>Tested the links with regression</b><span>Used regression based analysis to test whether AI adoption was associated with decision making outcomes, rather than relying on headline claims.</span></div></li>
+          <li><span class="step-n">4</span><div><b>Separated signal from story</b><span>Was careful throughout to separate what the data could show from what it could not — no overstating a correlation as a cause.</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="finding">
+          <h4>The question that stayed with me</h4>
+          <p>The practical question is not whether a tool is new. It is whether it helps a business make a better call.</p>
+          <p>That is the lens I now bring to analyst work: adoption on its own proves nothing. What matters is whether the data, the tool or the dashboard changes a decision for the better — and whether you can show it.</p>
+          <p><strong>Tools used:</strong> survey data cleaning and preparation, descriptive statistics, regression analysis, clear written findings.</p>
+        </div>
+        <div class="tags" style="margin-top:16px"><span class="tag">LSBS 2024</span><span class="tag">UK SMEs</span><span class="tag">Regression</span><span class="tag">Survey data</span><span class="tag">AI adoption</span></div>
+      </div>
+    </div></div>
+  </div></section>
+
+  <!-- PROJECTS -->
+  <section id="projects"><div class="wrap">
+    <div class="sec-head"><span class="mono">Selected projects</span><h2>Project work</h2><p>Six projects from my MSc, across retail, travel, robotics, consumer brands and research. Filter by type, and open any project to see the approach and what I found.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data analysis</button>
+      <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Strategy</button>
+      <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research &amp; delivery</button>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="proj" data-cat="data">
+        <div class="proj-top"><h3>Vista Hypermarket: Retail Optimisation</h3><span class="proj-cat">Data</span></div>
+        <p class="context">University project · ABC &amp; Pareto analysis</p>
+        <p>A large retail dataset, one question: where do the sales actually come from, and what should the store do about it?</p>
+        <div class="headline"><b>Headline finding:</b> 7 departments drove <b>77% of 13.4bn AED</b> in total sales.</div>
+        <div class="detail">
+          <h4>Approach</h4>
+          <ul><li>Carried out ABC and Pareto analysis across the full retail dataset.</li><li>Ranked departments by contribution to total sales to find where value was concentrated.</li></ul>
+          <h4>What I recommended</h4>
+          <ul><li>Changes to range, space and promotion for the lower performing departments.</li><li>Focus effort on the concentration in the top departments, rather than trying to fix everything at once.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">ABC analysis</span><span class="tag">Pareto</span><span class="tag">Retail</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+      <article class="proj" data-cat="data">
+        <div class="proj-top"><h3>US Superstore: Profitability in Python</h3><span class="proj-cat">Data</span></div>
+        <p class="context">University project · Python, Pandas, regression</p>
+        <p>Strong sales can hide weak profit. This project dug into what was really driving profit — and what was quietly destroying it.</p>
+        <div class="headline"><b>Headline finding:</b> heavy discounting was often linked to <b>weaker profit, even when sales looked strong</b>.</div>
+        <div class="detail">
+          <h4>Approach</h4>
+          <ul><li>Cleaned and explored the Superstore dataset in Python using Pandas.</li><li>Built charts with Matplotlib and Seaborn comparing sales and profit by category, region and discount level.</li><li>Ran linear regression to test which factors were most closely linked to profit.</li></ul>
+          <h4>How I presented it</h4>
+          <ul><li>As a short, clear story for a non-technical audience, with practical points on pricing and discount controls.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Regression</span><span class="tag">Seaborn</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+      <article class="proj" data-cat="strategy">
+        <div class="proj-top"><h3>Skyscanner: Big Data Strategy</h3><span class="proj-cat">Strategy</span></div>
+        <p class="context">University project · Big data &amp; marketplaces</p>
+        <p>How does a travel marketplace turn billions of searches into better results for travellers and better commercial decisions?</p>
+        <div class="headline"><b>Focus:</b> how large-scale search and travel data improves <b>search results, personalisation and commercial decisions</b>.</div>
+        <div class="detail">
+          <h4>Approach</h4>
+          <ul><li>Assessed Skyscanner's data sources and analytics approach.</li><li>Worked through the practical issues at that scale: data quality and privacy alongside the opportunity.</li></ul>
+          <h4>Output</h4>
+          <ul><li>Recommendations that were realistic for a travel marketplace, not just technically possible.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">Big data</span><span class="tag">Strategy</span><span class="tag">Travel tech</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+      <article class="proj" data-cat="strategy">
+        <div class="proj-top"><h3>KUKA Robotics: Innovation Strategy</h3><span class="proj-cat">Strategy</span></div>
+        <p class="context">University project · Industrial automation</p>
+        <p>Where should an industrial robotics company place its bets? A look at innovation choices, competitors and where the market is moving.</p>
+        <div class="headline"><b>Focus:</b> weighing innovation options against <b>competitor moves and market trends</b> in industrial automation.</div>
+        <div class="detail">
+          <h4>Approach</h4>
+          <ul><li>Analysed KUKA's position in industrial automation, its innovation choices and its competitors.</li><li>Used strategy frameworks to weigh the options against each other.</li></ul>
+          <h4>Output</h4>
+          <ul><li>Recommendations on where to focus innovation effort and partnerships.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">Strategy frameworks</span><span class="tag">Market analysis</span><span class="tag">Innovation</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+      <article class="proj" data-cat="research">
+        <div class="proj-top"><h3>Corporate Social Responsibility: Mixed Methods Research</h3><span class="proj-cat">Research</span></div>
+        <p class="context">University research project · Survey + qualitative</p>
+        <p>Numbers alone do not explain what people think about corporate social responsibility. This study combined both kinds of evidence.</p>
+        <div class="headline"><b>Approach in one line:</b> survey and qualitative research, <b>brought together rather than reported in isolation</b>.</div>
+        <div class="detail">
+          <h4>What I did</h4>
+          <ul><li>Designed a mixed methods study combining survey and qualitative research.</li><li>Handled data collection, cleaning and analysis across both strands.</li><li>Integrated the quantitative and qualitative findings into one set of conclusions.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">Mixed methods</span><span class="tag">Survey design</span><span class="tag">Qualitative</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+      <article class="proj" data-cat="research">
+        <div class="proj-top"><h3>Tesco: Packaging Project Management</h3><span class="proj-cat">Research</span></div>
+        <p class="context">University project · Project management case</p>
+        <p>A packaging project is never just about packaging. This case worked through delivery, cost, risk and sustainability together.</p>
+        <div class="headline"><b>Output:</b> a structured plan with <b>milestones, responsibilities, risks and stakeholders</b> mapped.</div>
+        <div class="detail">
+          <h4>What it covered</h4>
+          <ul><li>Scope, timelines, costs, risks and stakeholders for a Tesco packaging project.</li><li>A structured delivery plan with clear milestones and responsibilities.</li><li>Sustainability and customer impact considered alongside delivery and cost, not as an afterthought.</li></ul>
+        </div>
+        <div class="tags"><span class="tag">Project planning</span><span class="tag">Risk</span><span class="tag">Stakeholders</span></div>
+        <button type="button" class="toggle" aria-expanded="false">See approach &amp; findings +</button>
+      </article>
+
+    </div>
+  </div></section>
+
+  <!-- PROCESS -->
+  <section><div class="wrap">
+    <div class="sec-head"><span class="mono">How I work</span><h2>From raw data to a decision, in four steps</h2></div>
+    <div class="process">
+      <div class="proc"><span class="num">01</span><h3>Clean</h3><p>Messy data in, trustworthy data out. Nothing downstream works if this step is rushed.</p></div>
+      <div class="proc"><span class="num">02</span><h3>Explore</h3><p>Look at the shape of the data first — distributions, concentrations, the obvious stories and the odd ones.</p></div>
+      <div class="proc"><span class="num">03</span><h3>Test</h3><p>Use regression and comparison to check whether the story in the charts actually holds up.</p></div>
+      <div class="proc"><span class="num">04</span><h3>Explain</h3><p>Turn it into a short, plain-English finding with a recommendation someone can act on the same day.</p></div>
+    </div>
+  </div></section>
+
+  <!-- EDUCATION -->
+  <section id="education"><div class="wrap">
+    <div class="sec-head"><span class="mono">Education</span><h2>Background</h2></div>
+    <div class="timeline">
+      <div class="tl"><span class="when">Completed September 2026</span><h3>MSc Analytics &amp; Consultancy — Heriot-Watt University, Edinburgh</h3><p>Focused on business analytics, data driven decision making and consultancy practice, with project work across retail, aviation, robotics and consumer brands. Dissertation on AI and business decision making in UK SMEs, using LSBS 2024 data.</p></div>
+      <div class="tl"><span class="when">2022 – 2025</span><h3>BBA, Bachelor of Business Administration — Bareilly College</h3><p>Equivalent to a UK 2:1. Built a foundation in business management, marketing, finance and research methods that I later applied in my MSc project work.</p></div>
+      <div class="tl"><span class="when">Before analytics</span><h3>Where the interest started</h3><p>I freelanced in video editing and presentations, and a client asked me to explain data in a video. Trying to make numbers clear to someone else is what pulled me into analytics — and explaining data is still the part I enjoy most.</p></div>
+    </div>
+  </div></section>
+
+  <!-- CONTACT -->
+  <section id="contact"><div class="wrap">
+    <div class="contact">
+      <span class="mono" style="color:#9fc6c2">Open to roles</span>
+      <h2 style="margin-top:8px">Looking for a data or business analyst in Edinburgh?</h2>
+      <p>I'm based in Edinburgh, available to start full time immediately, and happy to work in Edinburgh or in hybrid and remote roles across the UK. The fastest way to reach me is email or phone.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:daimkhanmohammad@gmail.com?subject=Analyst%20role%20enquiry" data-contact="email">Email me</a>
+        <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=daimkhanmohammad@gmail.com&amp;su=Analyst%20role%20enquiry" target="_blank" rel="noopener">Email via Gmail</a>
+        <a class="btn btn-ghost" href="tel:+447887159112" data-contact="phone">07887 159112</a>
+      </div>
+      <div class="contact-direct">
+        <span class="cd-item"><span class="cd-label">Email</span><span class="cd-value">daimkhanmohammad@gmail.com</span><button type="button" class="copy-btn" data-copy="daimkhanmohammad@gmail.com" data-copy-label="Email address">Copy</button></span>
+        <span class="cd-item"><span class="cd-label">Phone</span><span class="cd-value">07887 159112</span><button type="button" class="copy-btn" data-copy="+447887159112" data-copy-label="Phone number">Copy</button></span>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<div class="toast" id="contactToast" role="status" aria-live="polite" hidden>
+  <button type="button" class="toast-close" id="toastClose" aria-label="Close">×</button>
+  <h3 id="toastTitle">Opening your email app…</h3>
+  <p id="toastText">If your email app does not open, copy the address or write via Gmail instead:</p>
+  <span class="t-value" id="toastValue">daimkhanmohammad@gmail.com</span>
+  <div class="toast-actions">
+    <button type="button" class="btn btn-primary" id="toastCopy">Copy email address</button>
+    <a class="btn btn-web" id="toastWeb" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=daimkhanmohammad@gmail.com&amp;su=Analyst%20role%20enquiry" target="_blank" rel="noopener">Write in Gmail</a>
+  </div>
+</div>
+
+<footer><div class="wrap">Mohd Daim Khan · Data Analyst &amp; Business Analyst · Edinburgh</div></footer>
+
+<script>
+  // Skill bars animate when they scroll into view
+  var bars = document.querySelectorAll('.bar i');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.style.width = e.target.getAttribute('data-w') + '%'; io.unobserve(e.target); }
+      });
+    }, {threshold: .4});
+    bars.forEach(function(b){ io.observe(b); });
+  } else {
+    bars.forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+  }
+
+  // Project filters
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var projects = document.querySelectorAll('.proj');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      projects.forEach(function(p){
+        var show = (f === 'all' || p.getAttribute('data-cat') === f);
+        p.classList.toggle('hide', !show);
+      });
+    });
+  });
+
+  // Expand / collapse project details
+  document.querySelectorAll('.toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.proj');
+      var detail = card.querySelector('.detail');
+      var open = detail.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide details −' : 'See approach & findings +';
+    });
+  });
+
+  // In-page anchor navigation — make sure nav / CTA links scroll even where
+  // the host webview handles plain # links inconsistently
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      if (id.length > 1) {
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior: 'smooth', block: 'start'});
+          if (history && history.replaceState) history.replaceState(null, '', id);
+        }
+      }
+    });
+  });
+
+  // Copy helper — Clipboard API first, textarea fallback, and the value is
+  // always shown on screen so it can be copied by hand if both are blocked
+  function copyText(value, done){
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (err) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
+  }
+
+  // Contact feedback panel
+  var toast = document.getElementById('contactToast');
+  var toastTitle = document.getElementById('toastTitle');
+  var toastText = document.getElementById('toastText');
+  var toastValue = document.getElementById('toastValue');
+  var toastCopy = document.getElementById('toastCopy');
+  var toastWeb = document.getElementById('toastWeb');
+  var toastTimer = null;
+  var EMAIL = 'daimkhanmohammad@gmail.com';
+  var PHONE = '+447887159112';
+  var GMAIL_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=Analyst%20role%20enquiry';
+
+  function showToast(kind, copiedLabel){
+    if (!toast) return;
+    if (kind === 'phone') {
+      toastTitle.textContent = 'Calling 07887 159112…';
+      toastText.textContent = 'If your phone app does not open, copy the number below:';
+      toastValue.textContent = '07887 159112';
+      toastCopy.textContent = 'Copy phone number';
+      toastCopy.setAttribute('data-copy-value', PHONE);
+      toastWeb.style.display = 'none';
+    } else {
+      toastTitle.textContent = copiedLabel || 'Opening your email app…';
+      toastText.textContent = 'If your email app does not open, copy the address or write via Gmail instead:';
+      toastValue.textContent = EMAIL;
+      toastCopy.textContent = 'Copy email address';
+      toastCopy.setAttribute('data-copy-value', EMAIL);
+      toastWeb.href = GMAIL_URL;
+      toastWeb.style.display = '';
+    }
+    toast.hidden = false;
+    // force reflow so the slide-in transition runs
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 15000);
+  }
+  function hideToast(){
+    if (!toast) return;
+    toast.classList.remove('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    setTimeout(function(){ toast.hidden = true; }, 320);
+  }
+  var toastClose = document.getElementById('toastClose');
+  if (toastClose) toastClose.addEventListener('click', hideToast);
+  if (toastCopy) toastCopy.addEventListener('click', function(){
+    var v = toastCopy.getAttribute('data-copy-value') || EMAIL;
+    copyText(v, function(ok){
+      toastCopy.textContent = ok ? 'Copied ✓' : 'Select the text above to copy';
+      setTimeout(function(){
+        toastCopy.textContent = (v === PHONE) ? 'Copy phone number' : 'Copy email address';
+      }, 2500);
+    });
+  });
+
+  // Email / phone links: let the mailto: / tel: attempt happen as normal, and
+  // also show the panel — inside embedded webviews the protocol link is often
+  // swallowed silently, so the panel is what guarantees the tap works
+  document.querySelectorAll('[data-contact]').forEach(function(link){
+    link.addEventListener('click', function(){
+      showToast(link.getAttribute('data-contact'));
+    });
+  });
+
+  // Standalone copy buttons (hero + contact details)
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var value = btn.getAttribute('data-copy');
+      var label = btn.getAttribute('data-copy-label') || 'Contact detail';
+      var original = btn.textContent;
+      copyText(value, function(ok){
+        btn.textContent = ok ? 'Copied ✓' : value;
+        showToast(value.indexOf('@') > -1 ? 'email' : 'phone', ok ? (label + ' copied') : undefined);
+        setTimeout(function(){ btn.textContent = original; }, 2500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
